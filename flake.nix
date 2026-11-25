@@ -2,7 +2,7 @@
   description = "System configuration";
 
   inputs = {
-    nixpkgs.url = "nixpkgs/709a54766773a5517e3160a9af3427b0b32e32af"; # merge-base of 26.11 with master
+    nixpkgs.url = "nixpkgs/release-26.11";
     nixos-vfio = {
       # TODO: as below
       url = "github:ryndubei/nixos-vfio/patch-1";
