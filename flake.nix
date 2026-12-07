@@ -13,7 +13,6 @@
       url = "github:ryndubei/NixVirt";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -25,7 +24,6 @@
       nixpkgs,
       nixos-vfio,
       nixvirt,
-      nix-flatpak,
       lanzaboote,
       nixos-hardware,
       ...
@@ -34,7 +32,6 @@
       lib = nixpkgs.lib;
       nixv = nixvirt.nixosModules.default;
       nvfio = nixos-vfio.nixosModules.default;
-      nflatpak = nix-flatpak.nixosModules.nix-flatpak;
       lzbt = lanzaboote.nixosModules.lanzaboote;
     in
     {
@@ -54,11 +51,9 @@
             ./hardware/generated/hardware-configuration-desktop.nix
             ./hardware/bluez-regression.nix
             ./btrfs.nix
-            ./flatpak.nix
             ./hardware/hdd-desktop.nix
             nixv
             nvfio
-            nflatpak
             lzbt
             ./secureboot.nix
             ./hardware/wifi-desktop.nix
@@ -77,9 +72,7 @@
             ./hardware/generated/hardware-configuration-laptop.nix
             ./hardware/bluez-regression.nix
             ./btrfs.nix
-            ./flatpak.nix
             nixv
-            nflatpak
             lzbt
             ./secureboot.nix
             nixos-hardware.nixosModules.framework-13-7040-amd
