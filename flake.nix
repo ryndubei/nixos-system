@@ -64,6 +64,9 @@
             ./hardware/wifi-desktop.nix
             ./wivrn.nix
             ./performance.nix
+            {
+              networking.firewall.allowedUDPPorts = [ 24642 ]; # sv
+            }
           ];
         };
         nixos-laptop = lib.nixosSystem {
