@@ -292,4 +292,21 @@ in
 
   hardware.keyboard.qmk.enable = true;
   hardware.keyboard.qmk.keychronSupport = true;
+
+  services.rsyncd = {
+    enable = true;
+    socketActivated = true;
+    settings = {
+      globalSection = {
+        "use chroot" = true;
+        "transfer logging" = true;
+      };
+      sections.music = {
+        gid = "users";
+        "comment" = "Василий's music share";
+        "path" = "/home/vasilysterekhov/Music";
+      };
+    };
+  };
+  networking.firewall.allowedTCPPorts = [ config.services.rsyncd.port ];
 }
