@@ -313,5 +313,7 @@ in
       };
     };
   };
-  networking.firewall.allowedTCPPorts = [ config.services.rsyncd.port ];
+  networking.firewall.interfaces.${config.services.tailscale.interfaceName}.allowedTCPPorts = [
+    config.services.rsyncd.port
+  ];
 }
