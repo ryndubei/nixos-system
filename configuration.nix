@@ -306,6 +306,11 @@ in
         "comment" = "Василий's music share";
         "path" = "/home/vasilysterekhov/Music";
       };
+      sections.public = {
+        gid = "users";
+        "comment" = "Василий's public folder";
+        "path" = "/home/vasilysterekhov/Public";
+      };
     };
   };
   networking.firewall.allowedTCPPorts = [ config.services.rsyncd.port ];
