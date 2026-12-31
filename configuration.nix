@@ -311,6 +311,11 @@ in
         "comment" = "Василий's public folder";
         "path" = "/home/vasilysterekhov/Public";
       };
+      sections.games = {
+        gid = "users";
+        "comment" = "Василий's Games folder";
+        "path" = "/home/vasilysterekhov/Games";
+      };
     };
   };
   networking.firewall.interfaces.${config.services.tailscale.interfaceName}.allowedTCPPorts = [
